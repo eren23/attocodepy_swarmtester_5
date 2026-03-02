@@ -1,0 +1,22 @@
+{
+  "task_id": "task-1",
+  "title": "Core KV Infrastructure: Nodes, Routing, Replication, Versioning",
+  "description": "Build the foundational layer: FastAPI shard and coordinator services, consistent hashing ring across 6 shards, vector clocks for versioning, Dynamo-style sibling tracking with JSON merge policy, quorum read (R=2) and write (W=2) paths in coordinators, CAS with resolution tokens, and the launcher script that starts all 8 services (2 coordinators + 6 shards) on localhost ports (eu: 7100-7199, us: 7200-7299). Coordinators must forward requests to the correct shards via the hashing ring and enforce quorum semantics. Shards store KV pairs in-memory with vector clock metadata.",
+  "status": "done",
+  "task_kind": "implement",
+  "role_hint": "distributed-systems-engineer",
+  "deps": [],
+  "target_files": [
+    "src/shard.py",
+    "src/coordinator.py",
+    "src/consistent_hash.py",
+    "src/vector_clock.py",
+    "src/models.py",
+    "src/config.py",
+    "launcher.py"
+  ],
+  "read_files": [],
+  "files_modified": [],
+  "result_summary": "All 7 files are implemented and verified. Here's a summary:\n\n## Files Created\n\n| File | Purpose |\n|------|---------|\n| `src/config.py` | Node topology (8 nodes), port map (eu: 7100-7103, us: 7200-7203), quorum constants (N=3, R=2, W=2) |\n| `src/vector_clock.py` | Vector clock with `increment`, `merge`, `compare` (BEFORE/AFTER/CONCURRENT/EQUAL), `descends` |\n| `src/consistent_hash.py` | MD5-based ring with 150 virtual nodes per shard, `get_nodes(key, n)` for preference lists |\n| `src/models.py` | Pydantic models for internal (shard\u2194coordinator) and external (client\u2194coordinator) APIs, resolution token computation, JSON merge policy |\n| `src/shard.py` | FastAPI shard \u2014 in-memory KV store with sibling tracking, prunes dominated versions on write, keeps concurrent versions as siblings |\n| `src/coordinator.py` | FastAPI coordinator \u2014 quorum GET (R=2), PUT (W=2), DELETE (tombstone), CAS with resolution tokens, background read-repair, JSON merge for sibling resolution |\n| `launcher.py` | Starts all 8 services (shards first, then coordinators), optional `--wait` flag for health-check gating |\n\n## Verified Behaviors\n\n- **PUT** \u2192 writes to N=3 replicas, returns on W=2 acks, vector clock incremented by coordinator\n- **GET** \u2192 reads from N=3 replicas, returns on R=2, merges versions, triggers read-repair\n- **Cross-region GET** \u2192 coord-us reads the same value written via coord-eu\n- **CAS** \u2192 succeeds with correct resolution token, rejects mismatched tokens\n- **DELETE** \u2192 tombstone write with quorum, subsequent GET returns `found: false`\n- **Ring routing** \u2192 all 6 shards participate, keys distributed across both regions\n",
+  "symbol_scope": []
+}

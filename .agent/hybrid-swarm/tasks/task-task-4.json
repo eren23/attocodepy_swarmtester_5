@@ -1,0 +1,21 @@
+{
+  "task_id": "task-4",
+  "title": "Stress Test Client and README Documentation",
+  "description": "Build an asyncio stress test client with 200 concurrent tasks, operation mix (55% GET, 25% PUT, 10% DELETE, 10% CAS), and key distribution (80% Zipf hot set, 20% uniform). The client triggers chaos scenarios mid-test and reports: p50/p95/p99 latency, throughput (ops/sec), error rates, sibling rate, stale read rate, and convergence time after chaos heals. Write a comprehensive README.md covering architecture overview with mock regions explanation, how to run all services locally, port map, how to run stress test and enable chaos mode, metrics interpretation, and known limitations/design tradeoffs.",
+  "status": "done",
+  "task_kind": "implement",
+  "role_hint": "distributed-systems-engineer",
+  "deps": [
+    "task-1",
+    "task-2",
+    "task-3"
+  ],
+  "target_files": [
+    "stress_test.py",
+    "README.md"
+  ],
+  "read_files": [],
+  "files_modified": [],
+  "result_summary": "Both files are working. Here's a summary of what was created:\n\n### `stress_test.py`\n\n- **200 concurrent asyncio workers** each running a loop of random operations against both coordinators\n- **Operation mix**: 55% GET, 25% PUT, 10% DELETE, 10% CAS (read-then-swap)\n- **Key distribution**: `ZipfKeyGenerator` sends 80% of requests to a Zipf-distributed hot set (50 keys, alpha=1.2) and 20% uniformly across 500 keys\n- **Ground-truth tracking**: records every write so GETs can detect stale reads\n- **Chaos schedule** (`--chaos` flag): after 3s warmup, fires kill-shard \u2192 isolate-regions \u2192 random-packet-loss in sequence, then heals all and measures convergence via a canary key\n- **Metrics report**: p50/p95/p99 latency (overall + per-op), throughput (ops/sec), error rate, sibling rate, stale read rate, and convergence time\n\n### `README.md`\n\n- **Architecture diagram** with ASCII art showing coordinators \u2192 chaos proxy \u2192 shards\n- **Mock regions explanation** (EU/US on localhost with port-range separation)\n- **Key concepts table** (quorum, vector clocks, consistent hashing, siblings, read repair, CAS, tombstones)\n- **Complete port map** (all 9 services)\n- **Setup and running instructions** (`launcher.py --wait`, smoke test curls)\n- **Full client API reference** (GET/PUT/DELETE/CAS with example payloads)\n- **Chaos mode guide** (all primitive operations + scenario shortcuts with curl examples)\n- **Stress test usage** (all CLI options, what `--chaos` does step by step)\n- **Metrics interpretation table** with typical baselines\n- **9 known limitations/tradeoffs** (single-machine, in-memory, no anti-entropy, tombstone accumulation, static ring, non-linearizable CAS, proxy SPOF, no retries, VC growth)\n",
+  "symbol_scope": []
+}

@@ -1,0 +1,2 @@
+{"event_id": "6f1fbee7c2dc", "kind": "session_start", "timestamp": 1772460956.857918, "session_id": "trace-1772460956", "data": {"goal": "", "model": ""}}
+{"event_id": "1cdb628fbf8e", "kind": "session_end", "timestamp": 1772460961.6088388, "session_id": "trace-1772460956", "data": {"status": "complete", "duration_seconds": 4.751, "summary": {"session_id": "trace-1772460956", "total_events": 1, "total_tokens": 0, "total_cost": 0.0, "duration_seconds": 4.751, "iterations": 0, "tool_calls": 0, "llm_calls": 0, "errors": 0, "compactions": 0}}}

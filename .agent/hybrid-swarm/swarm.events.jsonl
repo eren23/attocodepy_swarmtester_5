@@ -1,0 +1,15 @@
+{"event_type": "info", "timestamp": 1772475635.780535, "task_id": "", "agent_id": "", "data": {}, "message": "Initializing AST service..."}
+{"event_type": "info", "timestamp": 1772475635.8157718, "task_id": "", "agent_id": "", "data": {}, "message": "Decomposing goal: # Swarm Goal\n\nSwarm Task: Geo-Replicated KV Store (Mock Regions Locally) with Membership, Quorums, H"}
+{"event_type": "info", "timestamp": 1772475793.377307, "task_id": "", "agent_id": "", "data": {}, "message": "DAG: 4 tasks, 3 levels"}
+{"event_type": "info", "timestamp": 1772475793.378817, "task_id": "", "agent_id": "", "data": {}, "message": "Level 0: 1 tasks"}
+{"event_type": "spawn", "timestamp": 1772475793.378984, "task_id": "task-1", "agent_id": "agent-task-1", "data": {}, "message": "Spawning worker for task-1"}
+{"event_type": "complete", "timestamp": 1772476369.546462, "task_id": "task-1", "agent_id": "agent-task-1", "data": {"files_modified": []}, "message": "Task task-1 completed"}
+{"event_type": "info", "timestamp": 1772476369.548814, "task_id": "", "agent_id": "", "data": {}, "message": "Level 1: 2 tasks"}
+{"event_type": "spawn", "timestamp": 1772476369.5489469, "task_id": "task-2", "agent_id": "agent-task-2", "data": {}, "message": "Spawning worker for task-2"}
+{"event_type": "spawn", "timestamp": 1772476369.548979, "task_id": "task-3", "agent_id": "agent-task-3", "data": {}, "message": "Spawning worker for task-3"}
+{"event_type": "complete", "timestamp": 1772476953.993236, "task_id": "task-2", "agent_id": "agent-task-2", "data": {"files_modified": []}, "message": "Task task-2 completed"}
+{"event_type": "complete", "timestamp": 1772476953.993338, "task_id": "task-3", "agent_id": "agent-task-3", "data": {"files_modified": []}, "message": "Task task-3 completed"}
+{"event_type": "info", "timestamp": 1772476953.9946618, "task_id": "", "agent_id": "", "data": {}, "message": "Level 2: 1 tasks"}
+{"event_type": "spawn", "timestamp": 1772476953.994781, "task_id": "task-4", "agent_id": "agent-task-4", "data": {}, "message": "Spawning worker for task-4"}
+{"event_type": "complete", "timestamp": 1772477277.019326, "task_id": "task-4", "agent_id": "agent-task-4", "data": {"files_modified": []}, "message": "Task task-4 completed"}
+{"event_type": "complete", "timestamp": 1772477277.020494, "task_id": "", "agent_id": "", "data": {"done": 4}, "message": "Swarm complete: 4/4 tasks in 1641.2s"}

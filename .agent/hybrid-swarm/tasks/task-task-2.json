@@ -1,0 +1,20 @@
+{
+  "task_id": "task-2",
+  "title": "SWIM Membership, Hinted Handoff, and Anti-Entropy",
+  "description": "Implement SWIM-like membership gossip across all nodes (alive/suspect/dead states, periodic ping/ack, suspicion timeouts, dead marking). Coordinators use live membership to adjust routing. Add hinted handoff: when a target replica is down during a write, store hints on a fallback shard and replay them when the target recovers. Implement background anti-entropy via simplified Merkle/digest exchange by key ranges\u2014detect divergence between replicas and pull missing or older versions so replicas converge automatically after failures heal.",
+  "status": "done",
+  "task_kind": "implement",
+  "role_hint": "distributed-systems-engineer",
+  "deps": [
+    "task-1"
+  ],
+  "target_files": [
+    "src/membership.py",
+    "src/hinted_handoff.py",
+    "src/anti_entropy.py"
+  ],
+  "read_files": [],
+  "files_modified": [],
+  "result_summary": "The plan covers 7 steps across 7 files \u2014 3 new modules (`membership.py`, `hinted_handoff.py`, `anti_entropy.py`) plus changes to `config.py`, `models.py`, `coordinator.py`, and `shard.py`. The key design decisions:\n\n- **Membership**: Direct HTTP ping/ack (response IS the ack), incarnation numbers for false-suspicion refutation, gossip piggybacked on all messages\n- **Hinted handoff**: Coordinator-side fallback selection via ring walking, shard-side hint storage with TTL and periodic replay\n- **Anti-entropy**: Digest-first approach (hash comparison before full exchange) to minimize bandwidth, direct `_store` reference for zero-copy local merging\n",
+  "symbol_scope": []
+}

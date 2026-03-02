@@ -1,0 +1,102 @@
+{
+  "run_id": "d08fc22e",
+  "phase": "completed",
+  "updated_at": "2026-03-02T18:47:57.021209+00:00",
+  "dag": {
+    "nodes": [
+      {
+        "task_id": "task-1",
+        "title": "Core KV Infrastructure: Nodes, Routing, Replication, Versioning",
+        "status": "done"
+      },
+      {
+        "task_id": "task-2",
+        "title": "SWIM Membership, Hinted Handoff, and Anti-Entropy",
+        "status": "done"
+      },
+      {
+        "task_id": "task-3",
+        "title": "Chaos Router/Proxy with Partition and Latency Simulation",
+        "status": "done"
+      },
+      {
+        "task_id": "task-4",
+        "title": "Stress Test Client and README Documentation",
+        "status": "done"
+      }
+    ],
+    "edges": [
+      [
+        "task-1",
+        "task-2"
+      ],
+      [
+        "task-1",
+        "task-3"
+      ],
+      [
+        "task-1",
+        "task-4"
+      ],
+      [
+        "task-2",
+        "task-4"
+      ],
+      [
+        "task-3",
+        "task-4"
+      ]
+    ]
+  },
+  "active_agents": [
+    {
+      "agent_id": "agent-task-1",
+      "task_id": "task-1",
+      "status": "done",
+      "tokens_used": 0,
+      "started_at_epoch": 1772476369.5464032,
+      "model": "",
+      "task_title": "Core KV Infrastructure: Nodes, Routing, Replication, Versioning"
+    },
+    {
+      "agent_id": "agent-task-2",
+      "task_id": "task-2",
+      "status": "done",
+      "tokens_used": 0,
+      "started_at_epoch": 1772476883.058605,
+      "model": "",
+      "task_title": "SWIM Membership, Hinted Handoff, and Anti-Entropy"
+    },
+    {
+      "agent_id": "agent-task-3",
+      "task_id": "task-3",
+      "status": "done",
+      "tokens_used": 0,
+      "started_at_epoch": 1772476953.9931362,
+      "model": "",
+      "task_title": "Chaos Router/Proxy with Partition and Latency Simulation"
+    },
+    {
+      "agent_id": "agent-task-4",
+      "task_id": "task-4",
+      "status": "done",
+      "tokens_used": 0,
+      "started_at_epoch": 1772477277.019278,
+      "model": "",
+      "task_title": "Stress Test Client and README Documentation"
+    }
+  ],
+  "budget": {
+    "tokens_used": 0,
+    "tokens_max": 5000000,
+    "cost_used_usd": 0.0,
+    "cost_max_usd": 25.0
+  },
+  "dag_summary": {
+    "done": 4
+  },
+  "elapsed_s": 1641.2409210205078,
+  "state_seq": 8,
+  "merge_queue": {},
+  "attempts": {}
+}

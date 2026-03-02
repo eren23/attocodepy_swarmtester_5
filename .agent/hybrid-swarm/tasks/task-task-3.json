@@ -1,0 +1,20 @@
+{
+  "task_id": "task-3",
+  "title": "Chaos Router/Proxy with Partition and Latency Simulation",
+  "description": "Build a local chaos proxy layer that intercepts all inter-node HTTP traffic and can simulate: configurable packet drop %, latency injection, one-way partitions, and full eu\u2194us region partitions. Expose an HTTP API to enable/disable chaos scenarios at runtime (kill 1 shard, isolate eu\u2194us for 15s, 10-30% packet loss to a random shard, heal everything). Integrate the proxy so all node-to-node communication routes through it. The proxy must be transparent to application logic.",
+  "status": "done",
+  "task_kind": "implement",
+  "role_hint": "distributed-systems-engineer",
+  "deps": [
+    "task-1"
+  ],
+  "target_files": [
+    "src/chaos_proxy.py",
+    "src/chaos_api.py",
+    "src/http_client.py"
+  ],
+  "read_files": [],
+  "files_modified": [],
+  "result_summary": "All done. Here's a summary of what was built:\n\n## New files\n\n**`src/chaos_state.py`** \u2014 Shared state module (no circular imports)\n- `ChaosRule` dataclass with TTL-based expiry\n- `ChaosState` class with all decision logic: `should_block()`, `roll_packet_loss()`, `apply_latency()`, `heal_all()`, `status()`\n- Singleton `state` instance shared between proxy and API\n\n**`src/chaos_proxy.py`** \u2014 Transparent reverse proxy on port 9400\n- Catches `/_proxy/{node_id}/{path}` routes for all HTTP methods\n- Applies chaos pipeline in order: block check \u2192 packet loss \u2192 latency \u2192 forward\n- Strips hop-by-hop headers, preserves query params, passes through response\n- Mounts the chaos API router and exposes `/health`\n\n**`src/chaos_api.py`** \u2014 Runtime chaos control API at `/chaos/*`\n- **Primitives**: `kill-node`, `revive-node`, `partition`, `heal-partition`, `region-partition`, `packet-loss`, `latency`, `clear-*`, `heal-all`, `status`\n- **Scenario shortcuts**: `scenario/kill-shard` (random shard), `scenario/isolate-regions` (eu\u2194us for N seconds), `scenario/random-packet-loss` (10\u201330% to random shard)\n- All rules support optional `duration_s` for auto-expiry\n\n**`src/http_client.py`** \u2014 Drop-in proxy-aware replacements\n- `node_url(node_id)` returns proxy URL when enabled, direct URL otherwise\n- `create_client(source_node_id)` creates an `httpx.AsyncClient` with `X-Source-Node` header\n\n## Modified files\n\n**`src/coordinator.py`** \u2014 2 minimal changes:\n- Import `node_url` + `create_client` from `http_client` instead of `config` + raw `httpx`\n- Client created via `create_client(NODE_ID)` (tags source node)\n\n**`launcher.py`** \u2014 Starts chaos proxy as process #1, before shards and coordinators, with health check support\n\n## Usage\n\n```bash\n# Kill a shard\ncurl -X POST localhost:9400/chaos/scenario/kill-shard\n\n# Isolate eu\u2194us for 15s\ncurl -X POST localhost:9400/chaos/scenario/isolate-regions -H 'Content-Type: application/json' -d '{\"duration_s\": 15}'\n\n# Random 10-30% packet loss\ncurl -X POST localhost:9400/chaos/scenario/random-packet-loss\n\n# Heal everything\ncurl -X POST localhost:9400/chaos/heal-all\n\n# Check status\ncurl localhost:9400/chaos/status\n```\n",
+  "symbol_scope": []
+}
